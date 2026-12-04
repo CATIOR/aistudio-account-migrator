@@ -1,5 +1,7 @@
 [☕ English](README.md) | **🐻 Русский**
 
+<img width="426" height="354" alt="mitigator" src="https://github.com/user-attachments/assets/8f91ec87-d932-438a-a94c-601b6fd22af0" />
+
 # Google AI Studio Account Migrator
 
 Юзерскрипт для переноса промптов Google AI Studio и вложений с одного `@gmail.com` аккаунта на другой прямо в Google Диске.
