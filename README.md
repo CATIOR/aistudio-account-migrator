@@ -1,4 +1,4 @@
-☕ English | [🐻 Русский](README.ru.md)
+**☕ English** | [🐻 Русский](README.ru.md)
 
 # Google AI Studio Account Migrator
 
