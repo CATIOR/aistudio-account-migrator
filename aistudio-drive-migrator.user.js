@@ -37,7 +37,7 @@
       probingBadge: u => `🟡 Checking Drive session (u/${u})...`,
       emailLabel: 'Other account email (send to / receive from):',
       emailPlaceholder: 'account@gmail.com',
-      fastModeLabel: '⚡ Fast mode (8 threads; unchecked = 🐢 3 threads, prevents Google QR logout)',
+      fastModeLabel: '⚡ Fast mode (6–8 threads; unchecked = 🐢 3 threads, prevents Google QR logout)',
       btnSend: '1. Send All →',
       btnRecv: '2. Receive + Dates ←',
       btnDates: '⏳ Restore Dates',
@@ -51,6 +51,8 @@
       errInvalidOldEmail: 'Enter a valid OLD account email!',
       errSameEmailSend: 'You entered the current account email — enter the NEW account email!',
       errSameEmailRecv: 'You are on the old account! Switch to the NEW Google Drive account.',
+      errSameEmailDetach: 'You entered the current account email — enter the OLD account email to remove!',
+      errFolderShare: code => `Failed to share "${FOLDER_NAME}" folder (HTTP ${code}). Check the recipient email and permissions.`,
       errNoSession: 'Drive session not found — refresh the tab (F5).',
       errAbout: code => `Failed to read /about (HTTP ${code}). Sign in or refresh the tab (F5).`,
       errNoFolder: name => `Folder "${name}" not found on this account!`,
@@ -58,9 +60,10 @@
       statusScanning: 'Scanning files...',
       statusSearchingFrom: email => `Searching shared folder & files from ${email}...`,
       logMergingDups: (n, name) => `Merging ${n} duplicate "${name}" folder(s)...`,
+      logSkippedNested: (n, name) => `ℹ️ Skipped ${n} nested "${name}" folder(s) outside My Drive root (use "🧹 Dedupe + Binary" to merge them too).`,
       logMergedOk: '✓ Duplicate folders merged.',
-      logModeSafe: '🐢 Safe (3 threads)',
-      logModeFast: '⚡ Fast (8 threads)',
+      logModeSafe: n => `🐢 Safe (${n} threads)`,
+      logModeFast: n => `⚡ Fast (${n} threads)`,
       logSendSummary: (mode, todo, pending, done) => `Mode: ${mode} | To send: ${todo} | Already pending: ${pending} | Transferred: ${done}`,
       progSend: (d, t, ok, err) => `Sending: ${d}/${t} (OK: ${ok}, err: ${err})`,
       progRecv: (d, t, acc, mv, err) => `Receiving + dates: ${d}/${t} (accepted: ${acc}, in folder: ${mv}, err: ${err})`,
@@ -81,6 +84,7 @@
       doneDetach: (rm, sk) => `Old account removed from ${rm} file(s) (already clean: ${sk}, dates preserved)!`,
       logFoundCounts: (name, email, fc, inside, root, rec) => `📂 "${name}" folders from ${email}: ${fc} (files inside: ${inside}) | In Shared root: ${root} | Resumed in-flight: ${rec}`,
       logQuota: (free, need, cnt) => `💾 Free space: ${free} MB | To migrate: ~${need} MB | Candidates: ${cnt}`,
+      logQuotaLow: (free, need) => `⚠️ Low Drive quota: ~${need} MB needed, only ${free} MB free — migration may fail partway!`,
       logOtherSenders: list => `💡 Found "${FOLDER_NAME}" folders from other senders: ${list}`,
       statusNothingFound: email => `No files found from ${email}! Check Drive "Spam" folder on the left -> click "Not spam", then try again.`,
       logUnmountedEmpty: '🧹 Empty old shared folder automatically removed from Shared with me.'
@@ -92,7 +96,7 @@
       probingBadge: u => `🟡 Проверка сессии Drive (u/${u})...`,
       emailLabel: 'Email второго аккаунта (куда отправить / от кого принять):',
       emailPlaceholder: 'account@gmail.com',
-      fastModeLabel: '⚡ Быстрый режим (8 потоков; без галки — 🐢 3 потока, без сброса на QR)',
+      fastModeLabel: '⚡ Быстрый режим (6–8 потоков; без галки — 🐢 3 потока, без сброса на QR)',
       btnSend: '1. Отправить →',
       btnRecv: '2. Принять + Даты ←',
       btnDates: '⏳ Починить даты',
@@ -106,6 +110,8 @@
       errInvalidOldEmail: 'Введите корректный email СТАРОГО аккаунта!',
       errSameEmailSend: 'Введён email текущего аккаунта — укажите email НОВОГО аккаунта!',
       errSameEmailRecv: 'Вы на старом аккаунте! Переключитесь на НОВЫЙ аккаунт Google Drive.',
+      errSameEmailDetach: 'Введён email текущего аккаунта — укажите email СТАРОГО аккаунта для отвязки!',
+      errFolderShare: code => `Не удалось расшарить папку «${FOLDER_NAME}» (HTTP ${code}). Проверьте email получателя и права доступа.`,
       errNoSession: 'Сессия Drive не найдена — обновите вкладку (F5).',
       errAbout: code => `Не удалось прочитать /about (HTTP ${code}). Войдите или обновите вкладку (F5).`,
       errNoFolder: name => `Папка «${name}» на этом аккаунте не найдена!`,
@@ -113,9 +119,10 @@
       statusScanning: 'Сканирование файлов...',
       statusSearchingFrom: email => `Поиск расшаренной папки и файлов от ${email}...`,
       logMergingDups: (n, name) => `Слияние ${n} дубл. папок «${name}» в главную...`,
+      logSkippedNested: (n, name) => `ℹ️ Пропущено вложенных папок «${name}» вне корня Диска: ${n} (для их слияния используйте «🧹 Папки + Binary»).`,
       logMergedOk: '✓ Дубли папок слиты в одну.',
-      logModeSafe: '🐢 Щадящий (3 потока)',
-      logModeFast: '⚡ Быстрый (8 потоков)',
+      logModeSafe: n => `🐢 Щадящий (${n} потока)`,
+      logModeFast: n => `⚡ Быстрый (${n} потоков)`,
       logSendSummary: (mode, todo, pending, done) => `Режим: ${mode} | К отправке: ${todo} | Уже ждут: ${pending} | Переданы: ${done}`,
       progSend: (d, t, ok, err) => `Отправка: ${d}/${t} (OK: ${ok}, ош: ${err})`,
       progRecv: (d, t, acc, mv, err) => `Принятие + даты: ${d}/${t} (принято: ${acc}, в папке: ${mv}, ош: ${err})`,
@@ -136,6 +143,7 @@
       doneDetach: (rm, sk) => `Старый аккаунт отвязан от ${rm} файлов (уже чистых: ${sk}, даты сохранены)!`,
       logFoundCounts: (name, email, fc, inside, root, rec) => `📂 Папок «${name}» от ${email}: ${fc} (внутри: ${inside}) | В корне Shared: ${root} | Докачка прерванных: ${rec}`,
       logQuota: (free, need, cnt) => `💾 Свободно: ${free} МБ | К переносу: ~${need} МБ | Кандидатов: ${cnt}`,
+      logQuotaLow: (free, need) => `⚠️ Не хватает места на Диске: нужно ~${need} МБ, свободно ${free} МБ — часть файлов может не перенестись!`,
       logOtherSenders: list => `💡 В Shared with me найдены папки «${FOLDER_NAME}» от других адресов: ${list}`,
       statusNothingFound: email => `Файлы от ${email} не найдены! Проверьте раздел «Спам» (Spam) слева → нажмите «Не спам» и повторите.`,
       logUnmountedEmpty: '🧹 Пустая старая папка автоматически убрана из Shared with me.'
@@ -178,6 +186,7 @@
   let abortFlag = false;
   let authExpiredTripped = false;
   let consecutive401 = 0;
+  let didAutoFillSender = false;
 
   window.addEventListener('beforeunload', e => {
     if (!running) return;
@@ -214,12 +223,22 @@
     } catch (_) {}
   }
 
-  function loadInflightMap() {
-    return loadJsonStorage(STORAGE_INFLIGHT, {});
+  function loadInflightMap(scopeKey) {
+    const all = loadJsonStorage(STORAGE_INFLIGHT, {});
+    const scoped = all[scopeKey];
+    return (scoped && typeof scoped === 'object' && !Array.isArray(scoped)) ? { ...scoped } : {};
   }
 
-  function saveInflightMap(map) {
-    try { localStorage.setItem(STORAGE_INFLIGHT, JSON.stringify(map)); } catch (_) {}
+  function saveInflightMap(scopeKey, map) {
+    try {
+      const all = loadJsonStorage(STORAGE_INFLIGHT, {});
+      for (const k of Object.keys(all)) {
+        if (!all[k] || typeof all[k] !== 'object' || Array.isArray(all[k])) delete all[k];
+      }
+      if (Object.keys(map).length > 0) all[scopeKey] = map;
+      else delete all[scopeKey];
+      localStorage.setItem(STORAGE_INFLIGHT, JSON.stringify(all));
+    } catch (_) {}
   }
 
   function inspectCapturedRequest(url, headersArr, bodyText) {
@@ -284,17 +303,27 @@
     return origSetHeader.call(this, k, v);
   };
   OrigXHR.prototype.send = function (body) {
-    inspectCapturedRequest(this.__dUrl, this.__dHdrs || [], typeof body === 'string' ? body : null);
+    const url = this.__dUrl;
+    const hdrs = this.__dHdrs || [];
+    this.__dHdrs = null;
+    inspectCapturedRequest(url, hdrs, typeof body === 'string' ? body : null);
     return origSend.call(this, body);
   };
 
   window.fetch = function (input, init) {
     const url = typeof input === 'string' ? input : (input && input.url) || '';
     const hdrs = [];
+    const appendHeaders = h => {
+      if (!h) return;
+      if (h instanceof Headers) h.forEach((v, k) => hdrs.push([k, v]));
+      else if (Array.isArray(h)) h.forEach(([k, v]) => hdrs.push([String(k), String(v)]));
+      else Object.entries(h).forEach(([k, v]) => hdrs.push([k, String(v)]));
+    };
+    if (typeof Request !== 'undefined' && input instanceof Request && input.headers) {
+      appendHeaders(input.headers);
+    }
     if (init && init.headers) {
-      if (init.headers instanceof Headers) init.headers.forEach((v, k) => hdrs.push([k, v]));
-      else if (Array.isArray(init.headers)) init.headers.forEach(([k, v]) => hdrs.push([String(k), String(v)]));
-      else Object.entries(init.headers).forEach(([k, v]) => hdrs.push([k, String(v)]));
+      appendHeaders(init.headers);
     }
     inspectCapturedRequest(url, hdrs, init && typeof init.body === 'string' ? init.body : null);
     return origFetch(input, init);
@@ -498,12 +527,19 @@
   async function collectRecursiveV2(folderIds, fields) {
     const out = [];
     const queue = folderIds.slice();
+    const visited = new Set();
+    const reqFields = /\bmimeType\b/.test(fields) ? fields : `${fields},mimeType`;
     while (queue.length > 0 && !abortFlag) {
       const fid = queue.shift();
-      const children = await listFilesV2(`'${escapeDriveQ(fid)}' in parents and trashed = false`, fields);
+      if (!fid || visited.has(fid)) continue;
+      visited.add(fid);
+      const children = await listFilesV2(`'${escapeDriveQ(fid)}' in parents and trashed = false`, reqFields);
       for (const f of children) {
-        if (f.mimeType === 'application/vnd.google-apps.folder') queue.push(f.id);
-        else out.push({ file: f, srcFolderId: fid });
+        if (f.mimeType === 'application/vnd.google-apps.folder') {
+          if (!visited.has(f.id)) queue.push(f.id);
+        } else {
+          out.push({ file: f, srcFolderId: fid });
+        }
       }
     }
     return out;
@@ -521,14 +557,28 @@
     return 0;
   }
 
-  async function mergeMyFolders(createIfMissing) {
+  async function mergeMyFolders(createIfMissing, { rootOnly = true } = {}) {
     const esc = escapeDriveQ(FOLDER_NAME);
     const folders = await listFilesV2(
       `title = '${esc}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false and 'me' in owners`,
       'id,title,modifiedDate,parents(id,isRoot)'
     );
 
-    if (folders.length === 0) {
+    const isRootFolder = f => (f.parents || []).some(p => p.isRoot || p.id === session.rootFolderId);
+    const rootFolders = folders.filter(isRootFolder);
+
+    let candidates = rootOnly ? rootFolders : folders;
+    if (rootOnly && rootFolders.length === 0) {
+      if (createIfMissing) {
+        candidates = [];
+      } else if (folders.length > 0) {
+        folders.sort((a, b) => new Date(b.modifiedDate) - new Date(a.modifiedDate));
+        if (folders.length > 1) log(t().logSkippedNested(folders.length - 1, FOLDER_NAME));
+        return folders[0];
+      }
+    }
+
+    if (candidates.length === 0) {
       if (!createIfMissing) return null;
       const cr = await driveReq('POST', '/files', {
         body: { title: FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder' }
@@ -537,15 +587,19 @@
       return cr.data;
     }
 
-    folders.sort((a, b) => {
-      const aRoot = (a.parents || []).some(p => p.isRoot || p.id === session.rootFolderId) ? 1 : 0;
-      const bRoot = (b.parents || []).some(p => p.isRoot || p.id === session.rootFolderId) ? 1 : 0;
+    if (rootOnly && folders.length > rootFolders.length) {
+      log(t().logSkippedNested(folders.length - rootFolders.length, FOLDER_NAME));
+    }
+
+    candidates.sort((a, b) => {
+      const aRoot = isRootFolder(a) ? 1 : 0;
+      const bRoot = isRootFolder(b) ? 1 : 0;
       if (aRoot !== bRoot) return bRoot - aRoot;
       return new Date(b.modifiedDate) - new Date(a.modifiedDate);
     });
 
-    const master = folders[0];
-    const dups = folders.slice(1);
+    const master = candidates[0];
+    const dups = candidates.slice(1);
     if (dups.length === 0) return master;
 
     const prof = getActiveProfile();
@@ -608,18 +662,44 @@
     const prof = getActiveProfile();
     setStatus(t().statusMerging, '#60a5fa');
     const master = await mergeMyFolders(false);
+    if (authExpiredTripped) { setStatus(t().cb401SendStatus(0), '#f87171'); return; }
+    if (abortFlag) { setStatus(t().stoppedSend(0, 0), '#fbbf24'); return; }
     if (!master) { setStatus(t().errNoFolder(FOLDER_NAME), '#f87171'); return; }
 
     const fPerms = await driveReq('GET', `/files/${master.id}/permissions`, { params: { fields: 'items(id,emailAddress,role)' } });
+    if (!fPerms.ok) {
+      if (authExpiredTripped) setStatus(t().cb401SendStatus(0), '#f87171');
+      else {
+        log(`[ERR FOLDER PERMS ${fPerms.status}] ${fPerms.text.slice(0, 140)}`);
+        setStatus(t().errFolderShare(fPerms.status), '#f87171');
+      }
+      return;
+    }
     const exFolderPerm = ((fPerms.data && fPerms.data.items) || []).find(p => (p.emailAddress || '').toLowerCase() === targetEmail);
     if (!exFolderPerm) {
-      await driveReq('POST', `/files/${master.id}/permissions`, {
+      const shareRes = await driveReq('POST', `/files/${master.id}/permissions`, {
         params: { sendNotificationEmails: false },
         body: { role: 'writer', type: 'user', value: targetEmail, pendingOwner: false }
       });
+      if (!shareRes.ok) {
+        if (authExpiredTripped) setStatus(t().cb401SendStatus(0), '#f87171');
+        else {
+          log(`[ERR FOLDER SHARE ${shareRes.status}] ${shareRes.text.slice(0, 140)}`);
+          setStatus(t().errFolderShare(shareRes.status), '#f87171');
+        }
+        return;
+      }
       await sleep(1000);
     } else if (exFolderPerm.role !== 'writer' && exFolderPerm.role !== 'owner') {
-      await driveReq('PATCH', `/files/${master.id}/permissions/${exFolderPerm.id}`, { body: { role: 'writer' } });
+      const upRes = await driveReq('PATCH', `/files/${master.id}/permissions/${exFolderPerm.id}`, { body: { role: 'writer' } });
+      if (!upRes.ok) {
+        if (authExpiredTripped) setStatus(t().cb401SendStatus(0), '#f87171');
+        else {
+          log(`[ERR FOLDER SHARE ${upRes.status}] ${upRes.text.slice(0, 140)}`);
+          setStatus(t().errFolderShare(upRes.status), '#f87171');
+        }
+        return;
+      }
     }
 
     setStatus(t().statusScanning, '#60a5fa');
@@ -651,7 +731,8 @@
 
     if (datesMapDirty) saveOrigDatesMap(origDatesMap);
     todo.sort((a, b) => isLikelyPrompt(b.file) - isLikelyPrompt(a.file));
-    log(t().logSendSummary(prof === PROFILES.safe ? t().logModeSafe : t().logModeFast, todo.length, alreadyPending, alreadyTransferred));
+    const modeLabel = prof === PROFILES.safe ? t().logModeSafe(prof.sendConc) : t().logModeFast(prof.sendConc);
+    log(t().logSendSummary(modeLabel, todo.length, alreadyPending, alreadyTransferred));
 
     let ok = 0, err = 0;
 
@@ -713,8 +794,11 @@
     const prof = getActiveProfile();
     setStatus(t().statusSearchingFrom(oldEmail), '#60a5fa');
     const myMaster = await mergeMyFolders(true);
+    if (authExpiredTripped) { setStatus(t().cb401RecvStatus(0), '#f87171'); return; }
+    if (abortFlag) { setStatus(t().stoppedRecv(0, 0, 0), '#fbbf24'); return; }
     const cachedDatesMap = loadJsonStorage(STORAGE_ORIG_DATES, {});
-    const inflightMap = loadInflightMap();
+    const inflightKey = `${session.myEmail}::${oldEmail}`;
+    const inflightMap = loadInflightMap(inflightKey);
 
     const fileFields = 'id,title,mimeType,fileSize,parents(id),createdDate,modifiedDate,headRevisionId,owners(emailAddress),sharingUser(emailAddress),userPermission(id,role,pendingOwner)';
     const folderFields = 'id,title,mimeType,owners(emailAddress),sharingUser(emailAddress)';
@@ -774,16 +858,22 @@
     const inflightIds = Object.keys(inflightMap).filter(id => !itemMap.has(id));
     for (const id of inflightIds) {
       if (abortFlag) break;
-      const r = await driveReq('GET', `/files/${id}`, { params: { fields: fileFields } });
-      if (r.ok && r.data && !r.data.trashed) {
-        const curParents = (r.data.parents || []).map(p => p.id);
-        if (!curParents.includes(myMaster.id)) {
-          itemMap.set(r.data.id, { file: r.data, knownParentId: inflightMap[id] || null, fromSharedFolder: false });
-          recoveredInflightCount++;
-        } else {
+      const r = await driveReq('GET', `/files/${id}`, { params: { fields: `${fileFields},labels(trashed)` } });
+      if (authExpiredTripped) break;
+      if (r.ok && r.data) {
+        const isTrashed = Boolean(r.data.trashed || (r.data.labels && r.data.labels.trashed));
+        if (isTrashed) {
           delete inflightMap[id];
+        } else {
+          const curParents = (r.data.parents || []).map(p => p.id);
+          if (!curParents.includes(myMaster.id)) {
+            itemMap.set(r.data.id, { file: r.data, knownParentId: inflightMap[id] || null, fromSharedFolder: false });
+            recoveredInflightCount++;
+          } else {
+            delete inflightMap[id];
+          }
         }
-      } else if (r.status === 404) {
+      } else if (r.status === 404 || r.status === 403) {
         delete inflightMap[id];
       }
     }
@@ -793,14 +883,18 @@
 
     // Записываем кандидатов в журнал in-flight перед стартом
     for (const x of items) inflightMap[x.file.id] = x.knownParentId || '';
-    saveInflightMap(inflightMap);
+    saveInflightMap(inflightKey, inflightMap);
 
     log(t().logFoundCounts(FOLDER_NAME, oldEmail, sharedFolders.length, fromFolderCount, fromSharedRootCount, recoveredInflightCount));
 
-    if (about.quotaBytesTotal) {
-      const freeMB = ((Number(about.quotaBytesTotal) - Number(about.quotaBytesUsedAggregate || 0)) / 1048576).toFixed(0);
-      const needMB = (items.reduce((s, x) => s + Number(x.file.fileSize || 0), 0) / 1048576).toFixed(1);
+    const totalQuota = Number(about.quotaBytesTotal || 0);
+    if (totalQuota > 0) {
+      const freeBytes = totalQuota - Number(about.quotaBytesUsedAggregate || 0);
+      const needBytes = items.reduce((s, x) => s + Number(x.file.fileSize || 0), 0);
+      const freeMB = (freeBytes / 1048576).toFixed(0);
+      const needMB = (needBytes / 1048576).toFixed(1);
       log(t().logQuota(freeMB, needMB, items.length));
+      if (needBytes > freeBytes) log(t().logQuotaLow(freeMB, needMB));
     }
 
     if (items.length === 0) {
@@ -814,95 +908,97 @@
     let accepted = 0, alreadyMine = 0, movedDated = 0, notPending = 0, err = 0;
     let sharedFolderIssues = 0;
 
-    await runPool(items, prof.recvConc, [prof.jitterMin, prof.jitterMax], async entry => {
-      const f = entry.file;
+    try {
+      await runPool(items, prof.recvConc, [prof.jitterMin, prof.jitterMax], async entry => {
+        const f = entry.file;
 
-      // Доверяем userPermission без GET /permissions ТОЛЬКО если role === 'owner' или pendingOwner === true
-      let myPerm = null;
-      if (f.userPermission && f.userPermission.id && (f.userPermission.role === 'owner' || f.userPermission.pendingOwner === true)) {
-        myPerm = f.userPermission;
-      } else {
-        const pRes = await driveReq('GET', `/files/${f.id}/permissions`, {
-          params: { fields: 'items(id,emailAddress,role,pendingOwner)' }
-        });
-        if (authExpiredTripped) return;
-        if (!pRes.ok || !pRes.data) {
-          err++;
-          if (entry.fromSharedFolder) sharedFolderIssues++;
-          log(`[ERR PERMS ${pRes.status}] ${f.title}`);
-          return;
-        }
-        myPerm = (pRes.data.items || []).find(p => (p.emailAddress || '').toLowerCase() === session.myEmail);
-      }
-
-      let mine = false;
-      if (myPerm && myPerm.role === 'owner') {
-        alreadyMine++;
-        mine = true;
-      } else if (myPerm && myPerm.pendingOwner === true) {
-        const trueDate = await resolveTrueDate(f, cachedDatesMap);
-        if (authExpiredTripped) return;
-
-        const acc = await driveReq('PATCH', `/files/${f.id}/permissions/${myPerm.id}`, {
-          params: { transferOwnership: true, fields: 'id,role' },
-          body: { role: 'owner' }
-        });
-        if (authExpiredTripped) return;
-        if (!acc.ok) {
-          err++;
-          if (entry.fromSharedFolder) sharedFolderIssues++;
-          log(`[ERR ACCEPT ${acc.status}] ${f.title}`);
-          return;
-        }
-        accepted++;
-        mine = true;
-        entry.__resolvedDate = trueDate;
-        await sleep(220);
-      } else {
-        notPending++;
-        delete inflightMap[f.id];
-        if (entry.fromSharedFolder) sharedFolderIssues++;
-        return;
-      }
-
-      if (mine) {
-        const trueDate = entry.__resolvedDate || await resolveTrueDate(f, cachedDatesMap);
-        if (authExpiredTripped) return;
-
-        const curParents = (f.parents || []).map(p => p.id);
-        if (entry.knownParentId && !curParents.includes(entry.knownParentId)) {
-          curParents.push(entry.knownParentId);
-        }
-        const alreadyInMaster = curParents.includes(myMaster.id) && curParents.length === 1;
-        const params = { setModifiedDate: true, fields: 'id,modifiedDate' };
-        if (!alreadyInMaster) {
-          params.addParents = myMaster.id;
-          const toRm = curParents.filter(pid => pid && pid !== myMaster.id);
-          if (toRm.length > 0) params.removeParents = toRm.join(',');
+        // Доверяем userPermission без GET /permissions ТОЛЬКО если role === 'owner' или pendingOwner === true
+        let myPerm = null;
+        if (f.userPermission && f.userPermission.id && (f.userPermission.role === 'owner' || f.userPermission.pendingOwner === true)) {
+          myPerm = f.userPermission;
+        } else {
+          const pRes = await driveReq('GET', `/files/${f.id}/permissions`, {
+            params: { fields: 'items(id,emailAddress,role,pendingOwner)' }
+          });
+          if (authExpiredTripped) return;
+          if (!pRes.ok || !pRes.data) {
+            err++;
+            if (entry.fromSharedFolder) sharedFolderIssues++;
+            log(`[ERR PERMS ${pRes.status}] ${f.title}`);
+            return;
+          }
+          myPerm = (pRes.data.items || []).find(p => (p.emailAddress || '').toLowerCase() === session.myEmail);
         }
 
-        const bodyPayload = trueDate ? { modifiedDate: trueDate } : {};
-        let fin = await driveReq('PATCH', `/files/${f.id}`, { params, body: bodyPayload });
-        if (authExpiredTripped) return;
+        let mine = false;
+        if (myPerm && myPerm.role === 'owner') {
+          alreadyMine++;
+          mine = true;
+        } else if (myPerm && myPerm.pendingOwner === true) {
+          const trueDate = await resolveTrueDate(f, cachedDatesMap);
+          if (authExpiredTripped) return;
 
-        if (!fin.ok && params.removeParents) {
-          delete params.removeParents;
-          fin = await driveReq('PATCH', `/files/${f.id}`, { params, body: bodyPayload });
-        }
-
-        if (fin.ok) {
-          movedDated++;
+          const acc = await driveReq('PATCH', `/files/${f.id}/permissions/${myPerm.id}`, {
+            params: { transferOwnership: true, fields: 'id,role' },
+            body: { role: 'owner' }
+          });
+          if (authExpiredTripped) return;
+          if (!acc.ok) {
+            err++;
+            if (entry.fromSharedFolder) sharedFolderIssues++;
+            log(`[ERR ACCEPT ${acc.status}] ${f.title}`);
+            return;
+          }
+          accepted++;
+          mine = true;
+          entry.__resolvedDate = trueDate;
+          await sleep(220);
+        } else {
+          notPending++;
           delete inflightMap[f.id];
-        } else if (!authExpiredTripped) {
           if (entry.fromSharedFolder) sharedFolderIssues++;
-          log(`[WARN MOVE/DATE ${fin.status}] ${f.title}`);
+          return;
         }
-      }
-    }, (done, total) => {
-      setProgress(done, total, t().progRecv(done, total, accepted, movedDated, err));
-    });
 
-    saveInflightMap(inflightMap);
+        if (mine) {
+          const trueDate = entry.__resolvedDate || await resolveTrueDate(f, cachedDatesMap);
+          if (authExpiredTripped) return;
+
+          const curParents = (f.parents || []).map(p => p.id);
+          if (entry.knownParentId && !curParents.includes(entry.knownParentId)) {
+            curParents.push(entry.knownParentId);
+          }
+          const alreadyInMaster = curParents.includes(myMaster.id) && curParents.length === 1;
+          const params = { setModifiedDate: true, fields: 'id,modifiedDate' };
+          if (!alreadyInMaster) {
+            params.addParents = myMaster.id;
+            const toRm = curParents.filter(pid => pid && pid !== myMaster.id);
+            if (toRm.length > 0) params.removeParents = toRm.join(',');
+          }
+
+          const bodyPayload = trueDate ? { modifiedDate: trueDate } : {};
+          let fin = await driveReq('PATCH', `/files/${f.id}`, { params, body: bodyPayload });
+          if (authExpiredTripped) return;
+
+          if (!fin.ok && params.removeParents) {
+            delete params.removeParents;
+            fin = await driveReq('PATCH', `/files/${f.id}`, { params, body: bodyPayload });
+          }
+
+          if (fin.ok) {
+            movedDated++;
+            delete inflightMap[f.id];
+          } else if (!authExpiredTripped) {
+            if (entry.fromSharedFolder) sharedFolderIssues++;
+            log(`[WARN MOVE/DATE ${fin.status}] ${f.title}`);
+          }
+        }
+      }, (done, total) => {
+        setProgress(done, total, t().progRecv(done, total, accepted, movedDated, err));
+      });
+    } finally {
+      saveInflightMap(inflightKey, inflightMap);
+    }
 
     if (!abortFlag && sharedFolderIssues === 0 && sharedFolders.length > 0) {
       for (const sf of sharedFolders) {
@@ -931,6 +1027,8 @@
   async function actionRestoreDates() {
     await ensureAbout();
     const myMaster = await mergeMyFolders(false);
+    if (authExpiredTripped) { setStatus(t().cb401Generic(0), '#f87171'); return; }
+    if (abortFlag) { setStatus(t().stoppedGeneric(0), '#fbbf24'); return; }
     if (!myMaster) { setStatus(t().errNoFolder(FOLDER_NAME), '#f87171'); return; }
 
     const prof = getActiveProfile();
@@ -962,7 +1060,9 @@
   // ==================== ACTION 4: DEDUPE FOLDERS + CLEAN DEAD BINARIES ====================
   async function actionCleanup() {
     await ensureAbout();
-    const myMaster = await mergeMyFolders(false);
+    const myMaster = await mergeMyFolders(false, { rootOnly: false });
+    if (authExpiredTripped) { setStatus(t().cb401Generic(0), '#f87171'); return; }
+    if (abortFlag) { setStatus(t().stoppedGeneric(0), '#fbbf24'); return; }
     if (!myMaster) { setStatus(t().errNoFolder(FOLDER_NAME), '#f87171'); return; }
 
     const prof = getActiveProfile();
@@ -992,7 +1092,9 @@
       if (r.ok) { trashed++; log(`[TRASHED BINARY] ${file.title}`); }
     }, (done, total) => setProgress(done, total, t().progClean(done, total)));
 
-    setStatus(t().doneClean(trashed), '#4ade80');
+    if (authExpiredTripped) setStatus(t().cb401Generic(trashed), '#f87171');
+    else if (abortFlag) setStatus(t().stoppedGeneric(trashed), '#fbbf24');
+    else setStatus(t().doneClean(trashed), '#4ade80');
   }
 
   // ==================== ACTION 5: DETACH OLD ACCOUNT SAFELY ====================
@@ -1000,7 +1102,10 @@
     const oldEmail = oldEmailRaw.trim().toLowerCase();
     if (!oldEmail || !oldEmail.includes('@')) { setStatus(t().errInvalidOldEmail, '#f87171'); return; }
     await ensureAbout();
+    if (oldEmail === session.myEmail) { setStatus(t().errSameEmailDetach, '#f87171'); return; }
     const myMaster = await mergeMyFolders(false);
+    if (authExpiredTripped) { setStatus(t().cb401Generic(0), '#f87171'); return; }
+    if (abortFlag) { setStatus(t().stoppedGeneric(0), '#fbbf24'); return; }
     if (!myMaster) { setStatus(t().errNoFolder(FOLDER_NAME), '#f87171'); return; }
 
     const prof = getActiveProfile();
@@ -1020,12 +1125,15 @@
       if (!op) { skipped++; return; }
 
       const d = await driveReq('DELETE', `/files/${file.id}/permissions/${op.id}`);
+      if (authExpiredTripped) return;
       if (d.ok) {
         detached++;
         await driveReq('PATCH', `/files/${file.id}`, {
           params: { setModifiedDate: true, fields: 'id' },
           body: { modifiedDate: file.modifiedDate }
         });
+      } else {
+        log(`[WARN DETACH ${d.status}] ${file.title}`);
       }
     }, (done, total) => setProgress(done, total, t().progDetach(done, total, detached)));
 
@@ -1078,13 +1186,16 @@
     if (session.myEmail) {
       ui.badge.textContent = `🟢 ${session.myEmail} (u/${getActiveAuthUser()})`;
       ui.badge.style.color = '#4ade80';
-      try {
-        const lastSender = localStorage.getItem(STORAGE_LAST_SENDER);
-        if (lastSender && lastSender !== session.myEmail && ui.emailInput && !ui.emailInput.value) {
-          ui.emailInput.value = lastSender;
-          setStatus(t().autoFilledSender(lastSender), '#4ade80');
-        }
-      } catch (_) {}
+      if (!didAutoFillSender && !running) {
+        try {
+          const lastSender = localStorage.getItem(STORAGE_LAST_SENDER);
+          if (lastSender && lastSender !== session.myEmail && ui.emailInput && !ui.emailInput.value) {
+            ui.emailInput.value = lastSender;
+            didAutoFillSender = true;
+            setStatus(t().autoFilledSender(lastSender), '#4ade80');
+          }
+        } catch (_) {}
+      }
     } else if (session.probing) {
       ui.badge.textContent = t().probingBadge(getActiveAuthUser());
       ui.badge.style.color = '#fbbf24';
