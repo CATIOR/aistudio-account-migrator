@@ -1,5 +1,7 @@
 **☕ English** | [🐻 Русский](README.ru.md)
 
+<img width="431" height="359" alt="mitigator" src="https://github.com/user-attachments/assets/921f1169-3169-4b9c-ac1c-04736d158900" />
+
 # Google AI Studio Account Migrator
 
 Userscript for moving Google AI Studio prompts and attached media from one `@gmail.com` account to another inside Google Drive.
