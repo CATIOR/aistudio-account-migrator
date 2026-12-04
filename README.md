@@ -1,5 +1,8 @@
 # ⚡ Google AI Studio — 1-Click Account Migrator
 
+> [!TIP]
+> You can download latest release on [Github](https://github.com/CATIOR/aistudio-account-migrator/releases/download/release/aistudio-drive-migrator.user.js) or on [GreasyFork](https://greasyfork.org/scripts/608949/).
+
 Migrate hundreds of **Google AI Studio prompts (chats) + attached media + original `Updated` timestamps** to a new Google account in **2 clicks directly inside Google Drive** — no Google Cloud project, no OAuth setup, and no manual Folder IDs.
 
 Also merges duplicate `Google AI Studio` folders in Google Drive and cleans up broken `Binary` manual uploads.
@@ -28,7 +31,7 @@ Also merges duplicate `Google AI Studio` folders in Google Drive and cleans up b
 
 ## 🚀 Usage (60 Seconds)
 
-1. Install [Violentmonkey](https://violentmonkey.github.io/) or Tampermonkey and add **[`aistudio-drive-migrator.user.js`](aistudio-drive-migrator.user.js)**.
+1. Install [Violentmonkey](https://violentmonkey.github.io/) or Tampermonkey and add **[`aistudio-drive-migrator.user.js`](https://github.com/CATIOR/aistudio-account-migrator/releases/download/release/aistudio-drive-migrator.user.js)**.
 2. **On your OLD Google Drive (`drive.google.com`):**
    - Click the **`⚡ AI Studio Migrator`** button in the bottom-right corner.
    - Enter your **NEW** `@gmail.com` address and click **`1. Send All →`**.
