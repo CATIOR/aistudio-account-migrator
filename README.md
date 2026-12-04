@@ -1,5 +1,7 @@
 # ⚡ Google AI Studio — 1-Click Account Migrator
 
+> **[ ☕ English](README.md) | [ 🐻 Русский](README.ru.md)**
+
 > [!TIP]
 > You can download latest release on [Github](https://github.com/CATIOR/aistudio-account-migrator/releases/download/release/aistudio-drive-migrator.user.js) or on [GreasyFork](https://greasyfork.org/scripts/608949/).
 
